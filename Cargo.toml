@@ -1,0 +1,53 @@
+[package]
+name = "softvault"
+version = "0.2.0"
+edition = "2021"
+description = "Personal software vault, package manager, CLI tool, and portable SFX builder for Windows (pure Rust + LZMA2/7z)"
+
+[lib]
+name = "softvault"
+path = "src/lib.rs"
+
+[[bin]]
+name = "SoftVault"
+path = "src/main.rs"
+
+[[bin]]
+name = "SoftVaultCMD"
+path = "src/bin/softvault_cmd.rs"
+
+[[bin]]
+name = "SoftVaultInstaller"
+path = "src/bin/softvault_installer.rs"
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4.5", features = ["derive"] }
+crc32fast = "1.4"
+dirs = "5.0"
+iced = { version = "0.13", features = ["image", "tokio", "advanced", "tiny-skia"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "ico", "bmp", "webp", "gif", "tiff"] }
+resvg = "0.44"
+rfd = "0.15"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sevenz-rust2 = { version = "0.15", features = ["compress"] }
+tokio = { version = "1", features = ["rt-multi-thread", "sync"] }
+uuid = { version = "1.11", features = ["v4"] }
+walkdir = "2.5"
+winreg = "0.52"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
